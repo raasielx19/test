@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="İkinci el ofis ve ev eşyalarınızı değerinde alıyoruz. İstanbul geneli aynı gün ekspertiz, nakliye ve nakit ödeme.">
+<meta name="keywords" content="ikinci el ofis mobilyası, spot eşya alımı, ofis boşaltma, istanbul">
+<title>OfisAl — İkinci El Eşyalarınızı Değerinde Alıyoruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --dark3: #222222;
+    --grey: #2e2e2e;
+    --grey2: #3a3a3a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --lighter: #d4d4d4;
+    --white: #f5f5f0;
+    --accent: #00c896;
+    --accent2: #00a878;
+    --accent3: #007a58;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Sora', sans-serif; }
+
+  /* ─── PRELOADER ─── */
+  #preloader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity .6s ease, visibility .6s ease;
+  }
+  #preloader.hidden { opacity: 0; visibility: hidden; }
+  .pre-logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .pre-logo span { color: var(--accent); }
+  .pre-bar {
+    position: absolute; bottom: 0; left: 0; height: 2px;
+    background: var(--accent);
+    width: 0; animation: preBar 1.6s ease forwards;
+  }
+  @keyframes preBar { to { width: 100%; } }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5%;
+    height: 70px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .4s ease, backdrop-filter .4s ease, border-bottom .4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.35rem; font-weight: 800;
+    color: var(--white); text-decoration: none;
+    letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-logo .dot { color: var(--accent); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--lighter); text-decoration: none;
+    font-size: .88rem; font-weight: 400;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: #000;
+    padding: .55rem 1.4rem;
+    border-radius: 50px; font-size: .85rem; font-weight: 600;
+    text-decoration: none; font-family: 'Sora', sans-serif;
+    transition: background .2s, transform .2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all .3s;
+  }
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(10,10,10,0.98);
+    backdrop-filter: blur(30px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.5rem 5%;
+    flex-direction: column; gap: 1rem;
+    z-index: 99;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--lighter); text-decoration: none;
+    font-size: 1rem; padding: .5rem 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .mobile-menu .mob-cta {
+    background: var(--accent); color: #000;
+    padding: .8rem; border-radius: 50px;
+    text-align: center; font-weight: 700;
+    margin-top: .5rem; border: none;
+  }
+
+  @media(max-width:768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative; min-height: 100svh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(0,200,150,0.08) 0%, transparent 50%),
+      url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(10,10,10,.92) 55%, rgba(10,10,10,.6) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5%; padding-top: 100px; padding-bottom: 60px;
+    max-width: 720px; width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: .4rem 1rem;
+    font-size: .78rem; color: var(--accent);
+    font-weight: 500; margin-bottom: 2rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    backdrop-filter: blur(10px);
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--accent);
+    animation: pulse2 2s infinite;
+  }
+  @keyframes pulse2 {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .4; transform: scale(1.5); }
+  }
+  .hero-h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--white); margin-bottom: 1.5rem;
+  }
+  .hero-h1 .hl { color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--lighter); line-height: 1.7;
+    margin-bottom: 2.5rem; font-weight: 300;
+    max-width: 560px;
+  }
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+  .btn-wa {
+    display: flex; align-items: center; gap: 10px;
+    background: #25d366; color: #fff;
+    padding: .9rem 1.8rem; border-radius: 50px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600; font-size: .95rem;
+    text-decoration: none;
+    transition: all .3s; box-shadow: 0 8px 32px rgba(37,211,102,.25);
+  }
+  .btn-wa:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,.35); }
+  .btn-call {
+    display: flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--white);
+    padding: .9rem 1.8rem; border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    font-family: 'Sora', sans-serif;
+    font-weight: 600; font-size: .95rem;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: all .3s;
+  }
+  .btn-call:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 2rem;
+  }
+  .stat {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.6rem; font-weight: 800;
+    color: var(--accent); letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: .78rem; color: var(--light);
+    font-weight: 400;
+  }
+
+  /* Floating WA box */
+  .floating-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+  }
+  .floating-wa a {
+    display: flex; align-items: center; justify-content: center;
+    width: 58px; height: 58px;
+    background: #25d366; border-radius: 50%;
+    box-shadow: 0 8px 32px rgba(37,211,102,.4);
+    text-decoration: none;
+    transition: transform .3s;
+    position: relative;
+  }
+  .floating-wa a::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(37,211,102,.4);
+    animation: waPulse 2s infinite;
+  }
+  @keyframes waPulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0; }
+  }
+  .floating-wa a:hover { transform: scale(1.1); }
+  .floating-wa svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 5%; }
+  .section-tag {
+    display: inline-block;
+    color: var(--accent); font-size: .8rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.15; color: var(--white);
+  }
+  .section-sub {
+    color: var(--light); font-size: 1rem;
+    line-height: 1.7; margin-top: .8rem;
+    max-width: 560px;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--dark); }
+  .services-header { margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .svc-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: all .35s cubic-bezier(.4,0,.2,1);
+    cursor: default;
+  }
+  .svc-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,200,150,.07) 0%, transparent 60%);
+    opacity: 0; transition: opacity .35s;
+  }
+  .svc-card:hover { border-color: rgba(0,200,150,.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+  .svc-card:hover::before { opacity: 1; }
+  .svc-icon {
+    width: 52px; height: 52px;
+    background: rgba(0,200,150,.1);
+    border: 1px solid rgba(0,200,150,.2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.4rem;
+    transition: background .3s;
+    font-size: 1.5rem;
+  }
+  .svc-card:hover .svc-icon { background: rgba(0,200,150,.2); }
+  .svc-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: .6rem; color: var(--white);
+  }
+  .svc-desc { font-size: .88rem; color: var(--light); line-height: 1.65; }
+
+  /* ─── HOW IT WORKS ─── */
+  #how { background: var(--black); }
+  .steps-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 3.5rem;
+    position: relative;
+  }
+  .steps-wrap::before {
+    content: '';
+    position: absolute; top: 36px; left: 16.6%; right: 16.6%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+    z-index: 0;
+  }
+  .step {
+    text-align: center; padding: 2rem 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .step-num {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--dark2);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Sora', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--accent);
+    position: relative;
+    transition: all .3s;
+  }
+  .step:hover .step-num {
+    background: var(--accent); color: #000;
+    box-shadow: 0 8px 32px rgba(0,200,150,.3);
+  }
+  .step-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: .5rem;
+  }
+  .step-desc { font-size: .88rem; color: var(--light); line-height: 1.65; }
+
+  @media(max-width:600px) {
+    .steps-wrap { grid-template-columns: 1fr; }
+    .steps-wrap::before { display: none; }
+  }
+
+  /* ─── GALLERY ─── */
+  #gallery { background: var(--dark); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem; margin-top: 3rem;
+  }
+  .gallery-item {
+    position: relative; border-radius: 16px;
+    overflow: hidden; aspect-ratio: 4/3;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .5s cubic-bezier(.4,0,.2,1);
+    filter: brightness(.8);
+  }
+  .gallery-item:hover img { transform: scale(1.08); filter: brightness(.6); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 50%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 1.2rem;
+    opacity: 0; transition: opacity .3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-name {
+    font-family: 'Sora', sans-serif;
+    font-size: .95rem; font-weight: 700;
+  }
+  .gallery-tag {
+    display: inline-block; margin-top: 4px;
+    background: var(--accent); color: #000;
+    padding: 2px 10px; border-radius: 50px;
+    font-size: .72rem; font-weight: 600;
+  }
+  .gallery-detail {
+    margin-top: 8px; font-size: .8rem;
+    color: var(--lighter); display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ─── WHY US ─── */
+  #why {
+    background: linear-gradient(135deg, #0e1e1a 0%, var(--dark2) 100%);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem; margin-top: 3.5rem;
+  }
+  .why-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px; padding: 1.8rem;
+    display: flex; gap: 1rem;
+    transition: all .3s;
+  }
+  .why-card:hover {
+    border-color: rgba(0,200,150,.25);
+    background: rgba(0,200,150,.04);
+    transform: translateY(-3px);
+  }
+  .why-icon {
+    font-size: 1.8rem; flex-shrink: 0;
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-text h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: .98rem; font-weight: 700;
+    margin-bottom: .35rem;
+  }
+  .why-text p { font-size: .83rem; color: var(--light); line-height: 1.6; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--black); }
+  .testi-slider {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem; margin-top: 3rem;
+  }
+  .testi-card {
+    background: var(--dark2);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 1.8rem;
+    position: relative;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+  .testi-stars {
+    color: var(--accent); font-size: 1rem;
+    margin-bottom: 1rem; letter-spacing: 2px;
+  }
+  .testi-text {
+    font-size: .9rem; color: var(--lighter);
+    line-height: 1.75; margin-bottom: 1.4rem;
+    font-style: italic;
+  }
+  .testi-text::before { content: '"'; font-size: 2rem; color: var(--accent); line-height: 0; vertical-align: -0.4em; margin-right: 4px; }
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--grey); display: flex;
+    align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700; color: var(--accent);
+    font-size: .9rem; overflow: hidden;
+  }
+  .testi-info h5 {
+    font-family: 'Sora', sans-serif;
+    font-size: .9rem; font-weight: 700;
+  }
+  .testi-info span { font-size: .78rem; color: var(--mid); }
+
+  /* ─── WA CTA ─── */
+  #wa-cta {
+    background: var(--dark);
+    text-align: center;
+    padding: 6rem 5%;
+  }
+  .wa-cta-inner {
+    max-width: 680px; margin: 0 auto;
+  }
+  .wa-cta-icon {
+    width: 80px; height: 80px;
+    background: rgba(37,211,102,.12);
+    border: 1px solid rgba(37,211,102,.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+    font-size: 2.2rem;
+  }
+  .wa-cta-h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .wa-cta-sub { color: var(--light); font-size: 1.05rem; margin-bottom: 2.5rem; }
+  .btn-wa-big {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25d366; color: #fff;
+    padding: 1.1rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Sora', sans-serif; font-weight: 700;
+    font-size: 1.05rem; text-decoration: none;
+    box-shadow: 0 0 0 0 rgba(37,211,102,.5);
+    animation: waBigPulse 2.5s infinite;
+    transition: transform .3s;
+  }
+  .btn-wa-big:hover { transform: scale(1.04); }
+  @keyframes waBigPulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
+    70% { box-shadow: 0 0 0 20px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* ─── FAQ ─── */
+  #faq { background: var(--black); }
+  .faq-list { margin-top: 3rem; max-width: 780px; }
+  .faq-item {
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .faq-q {
+    width: 100%; background: none; border: none; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.3rem 0;
+    font-family: 'Sora', sans-serif;
+    font-size: .98rem; font-weight: 600;
+    color: var(--white); text-align: left;
+    gap: 1rem;
+  }
+  .faq-q .icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all .3s;
+    color: var(--accent);
+  }
+  .faq-item.open .faq-q .icon { transform: rotate(45deg); background: var(--accent); color: #000; }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+    font-size: .9rem; color: var(--light); line-height: 1.75;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.3rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid var(--glass-border);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+  }
+  @media(max-width:900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:500px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .foot-logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    letter-spacing: -0.03em; margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .foot-logo span { color: var(--accent); }
+  .foot-desc {
+    font-size: .85rem; color: var(--mid); line-height: 1.7;
+    max-width: 280px;
+  }
+  .foot-h { font-family: 'Sora', sans-serif; font-size: .85rem; font-weight: 700; margin-bottom: 1rem; color: var(--lighter); text-transform: uppercase; letter-spacing: .08em; }
+  .foot-links { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .foot-links a { font-size: .85rem; color: var(--mid); text-decoration: none; transition: color .2s; }
+  .foot-links a:hover { color: var(--accent); }
+  .foot-contact-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: .85rem; color: var(--mid); margin-bottom: .8rem;
+    line-height: 1.5;
+  }
+  .foot-contact-item .ic { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+  .social-row { display: flex; gap: .6rem; margin-top: 1.2rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 10px; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1rem; text-decoration: none;
+    transition: all .2s;
+  }
+  .social-link:hover { background: rgba(0,200,150,.15); border-color: var(--accent); }
+  .foot-bottom {
+    border-top: 1px solid var(--glass-border);
+    margin-top: 3rem; padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: .8rem; color: var(--mid);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div>
+    <div class="pre-logo">Ofis<span>Al</span></div>
+  </div>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Ofis<span class="dot">Al</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Hizmetler</a></li>
+    <li><a href="#how">Nasıl Çalışır</a></li>
+    <li><a href="#gallery">Ürünler</a></li>
+    <li><a href="#faq">SSS</a></li>
+  </ul>
+  <a href="tel:+905001234567" class="nav-cta">📞 Hemen Ara</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Hizmetler</a>
+  <a href="#how" onclick="closeMobile()">Nasıl Çalışır</a>
+  <a href="#gallery" onclick="closeMobile()">Ürünler</a>
+  <a href="#faq" onclick="closeMobile()">SSS</a>
+  <a href="https://wa.me/905001234567" class="mob-cta">💬 WhatsApp'tan Fotoğraf Gönder</a>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">İstanbul Geneli Hizmet</div>
+    <h1 class="hero-h1">
+      İkinci El Ofis ve<br>Ev Eşyalarınızı<br><span class="hl">Değerinde</span> Alıyoruz
+    </h1>
+    <p class="hero-sub">
+      İstanbul geneli aynı gün ekspertiz, ücretsiz nakliye ve nakit ödeme ile hızlı, güvenilir ikinci el eşya alımı.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/905001234567?text=Merhaba,%20eşya%20satmak%20istiyorum." class="btn-wa" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp'tan Fotoğraf Gönder
+      </a>
+      <a href="tel:+905001234567" class="btn-call">
+        📞 Hemen Ara
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Yıllık Tecrübe</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5.000+</span>
+        <span class="stat-label">Ürün Alımı</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">Aynı Gün</span>
+        <span class="stat-label">Hizmet</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">Ücretsiz</span>
+        <span class="stat-label">Ekspertiz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="services-header reveal">
+    <span class="section-tag">Hizmetlerimiz</span>
+    <h2 class="section-h2">Her Türlü İkinci El<br>Eşyayı Değerinde Alıyoruz</h2>
+    <p class="section-sub">Ofisten eve, tek üründen tüm boşaltmaya kadar profesyonel alım hizmeti sunuyoruz.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-icon">🪑</div>
+      <div class="svc-title">İkinci El Ofis Mobilyası</div>
+      <div class="svc-desc">Makam takımı, ofis koltuğu, çalışma masası, dolap ve tüm ofis mobilyalarını yerinde ekspertiz ile alıyoruz.</div>
+    </div>
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-icon">🛋️</div>
+      <div class="svc-title">Ev Eşyası Alımı</div>
+      <div class="svc-desc">Koltuk takımı, yatak odası, beyaz eşya ve ev tekstilinden oluşan her türlü ikinci el ev eşyasını alıyoruz.</div>
+    </div>
+    <div class="svc-card reveal reveal-delay-3">
+      <div class="svc-icon">🏢</div>
+      <div class="svc-title">Toplu Ofis Boşaltma</div>
+      <div class="svc-desc">Kurumsal ofis taşıma ve boşaltma projelerinde tüm mobilyaları tek seferde nakit ödeme ile alıyoruz.</div>
+    </div>
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-icon">📦</div>
+      <div class="svc-title">Spot Eşya Alımı</div>
+      <div class="svc-desc">Depolardaki stok fazlası, hiç kullanılmamış ya da az kullanılmış spot ürünleri piyasa değerinde alıyoruz.</div>
+    </div>
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-icon">☕</div>
+      <div class="svc-title">Cafe & Restaurant</div>
+      <div class="svc-desc">Kafe, restoran ve otel mobilyalarını — sandalye, masa, bar tezgahı dahil — toplu olarak değerinde satın alıyoruz.</div>
+    </div>
+    <div class="svc-card reveal reveal-delay-3">
+      <div class="svc-icon">💻</div>
+      <div class="svc-title">Bilgisayar & Elektronik</div>
+      <div class="svc-desc">Masaüstü, dizüstü, ekran ve ofis elektroniği alımı; kurumsal filo yenilemelerinde toplu alım avantajı sağlıyoruz.</div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how">
+  <div class="reveal">
+    <span class="section-tag">Süreç</span>
+    <h2 class="section-h2">3 Adımda Satış Yap,<br>Nakit Ödemeni Al</h2>
+    <p class="section-sub">Uzun prosedür yok. Fotoğraf gönder, teklif al, satışı tamamla.</p>
+  </div>
+  <div class="steps-wrap">
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">1</div>
+      <div class="step-title">Fotoğraf Gönder</div>
+      <div class="step-desc">WhatsApp'tan eşyalarınızın fotoğrafını gönderin. Ek bilgi gerekmez, sadece birkaç görsel yeterli.</div>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">2</div>
+      <div class="step-title">Fiyat Teklifi Al</div>
+      <div class="step-desc">Uzman ekibimiz 5 dakika içinde size net bir fiyat teklifi iletir. Pazarlıksız, şeffaf fiyatlandırma.</div>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">3</div>
+      <div class="step-title">Aynı Gün Satışı Tamamla</div>
+      <div class="step-desc">Adresinize geliyoruz, ücretsiz söküm ve taşıma yapıyoruz. Nakit ödemenizi yerinde alıyorsunuz.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="reveal">
+    <span class="section-tag">Ürünler</span>
+    <h2 class="section-h2">Aldığımız Ürünlerden<br>Örnekler</h2>
+    <p class="section-sub">Aşağıdaki gibi ürünleriniz varsa hemen iletişime geçin.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80" alt="Makam Takımı" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-name">Makam Takımı</div>
+        <span class="gallery-tag">✓ Alım Yapılıyor</span>
+        <div class="gallery-detail">👁 Detay Gör</div>
+      </div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80" alt="Ofis Koltukları" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-name">Ofis Koltukları</div>
+        <span class="gallery-tag">✓ Alım Yapılıyor</span>
+        <div class="gallery-detail">👁 Detay Gör</div>
+      </div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80" alt="Çalışma Masaları" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-name">Çalışma Masaları</div>
+        <span class="gallery-tag">✓ Alım Yapılıyor</span>
+        <div class="gallery-detail">👁 Detay Gör</div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=600&q=80" alt="Dosya Dolapları" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-name">Dosya Dolapları</div>
+        <span class="gallery-tag">✓ Alım Yapılıyor</span>
+        <div class="gallery-detail">👁 Detay Gör</div>
+      </div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80" alt="Bekleme Koltukları" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-name">Bekleme Koltukları</div>
+        <span class="gallery-tag">✓ Alım Yapılıyor</span>
+        <div class="gallery-detail">👁 Detay Gör</div>
+      </div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1577412647305-991150c7d163?w=600&q=80" alt="Toplantı Masaları" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-name">Toplantı Masaları</div>
+        <span class="gallery-tag">✓ Alım Yapılıyor</span>
+        <div class="gallery-detail">👁 Detay Gör</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section id="why">
+  <div class="reveal">
+    <span class="section-tag">Neden Biz</span>
+    <h2 class="section-h2">Hızlı, Güvenilir ve<br>Profesyonel Hizmet</h2>
+    <p class="section-sub">İstanbul'da ikinci el eşya alımında on yılı aşkın tecrübemizle yanınızdayız.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon">⚡</div>
+      <div class="why-text">
+        <h4>Aynı Gün Hizmet</h4>
+        <p>Mesaj atın, aynı gün adresinize geliyoruz. Randevunuzu beklemeden hızla tamamlıyoruz.</p>
+      </div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon">💵</div>
+      <div class="why-text">
+        <h4>Nakit Ödeme</h4>
+        <p>Banka transferi beklemeye gerek yok. Alım anında nakit ödemenizi yerinde teslim ediyoruz.</p>
+      </div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon">🧑‍🔧</div>
+      <div class="why-text">
+        <h4>Profesyonel Ekip</h4>
+        <p>Deneyimli ekspertiz ekibimiz eşyalarınızı doğru değerler, adil fiyat önerir.</p>
+      </div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon">🚛</div>
+      <div class="why-text">
+        <h4>Ücretsiz Taşıma</h4>
+        <p>Söküm, taşıma ve nakliye tamamen ücretsiz. Ekstra maliyet çıkarmıyoruz.</p>
+      </div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon">🔍</div>
+      <div class="why-text">
+        <h4>Yerinde Ekspertiz</h4>
+        <p>Eşyalarınızı taşımanıza gerek yok. Adresinize gelerek yerinde değerlendiriyoruz.</p>
+      </div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon">🏆</div>
+      <div class="why-text">
+        <h4>Kurumsal Güven</h4>
+        <p>5.000'den fazla tamamlanmış alım ve yüzlerce kurumsal müşteri referansıyla güvenilir adres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="reveal">
+    <span class="section-tag">Müşteri Yorumları</span>
+    <h2 class="section-h2">Müşterilerimiz<br>Ne Diyor?</h2>
+  </div>
+  <div class="testi-slider">
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Ofis taşımasında tüm mobilyaları aynı gün aldılar. Nakit ödeme, ücretsiz taşıma — tam istediğimiz gibi. Kesinlikle tavsiye ederim.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div class="testi-info">
+          <h5>Ahmet Kaya</h5>
+          <span>Genel Müdür — Teknoloji Şirketi</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">WhatsApp'tan fotoğraf attım, 10 dakikada fiyat geldi. Ertesi sabah geldiler, her şeyi düzenli topladılar. Harika hizmet.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SÖ</div>
+        <div class="testi-info">
+          <h5>Selin Öztürk</h5>
+          <span>Bireysel Müşteri — Kadıköy</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Cafe kapattım, bütün mobilyaları sorunsuz devraldılar. Fiyat adil, ekip çok profesyoneldi. Bir sonraki projede de çalışacağız.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MÇ</div>
+        <div class="testi-info">
+          <h5>Murat Çelik</h5>
+          <span>İşletme Sahibi — Beyoğlu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WhatsApp CTA -->
+<section id="wa-cta">
+  <div class="wa-cta-inner reveal">
+    <div class="wa-cta-icon">💬</div>
+    <h2 class="wa-cta-h2">Fotoğraf Gönderin,<br>5 Dakikada Teklif Verelim</h2>
+    <p class="wa-cta-sub">Eşyalarınızın birkaç fotoğrafını WhatsApp'tan bize iletin. Uzmanlarımız anında değerlendirip size net fiyat iletsin.</p>
+    <a href="https://wa.me/905001234567?text=Merhaba,%20eşya%20satmak%20istiyorum.%20Fotoğrafları%20paylaşmak%20istiyorum." class="btn-wa-big" target="_blank">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp'tan Fotoğraf Gönder
+    </a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="reveal">
+    <span class="section-tag">SSS</span>
+    <h2 class="section-h2">Sıkça Sorulan<br>Sorular</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Hangi ürünleri satın alıyorsunuz?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">Ofis mobilyaları (masa, koltuk, dolap, makam takımı), ev eşyaları (koltuk, yatak odası, beyaz eşya), cafe-restoran mobilyaları, bilgisayar ve elektronik ürünler ile spot ve stok fazlası eşyaları satın alıyoruz. Emin olmadığınız ürünler için WhatsApp'tan fotoğraf gönderebilirsiniz.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Aynı gün geliyor musunuz?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">Evet! İstanbul içinde genellikle aynı gün, en geç 24 saat içinde adresinize geliyoruz. Sabah iletişime geçerseniz öğleden sonra hizmet almanız mümkün.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Nakliye ve söküm işlemleri size mi ait?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">Evet, söküm ve nakliye tamamen ücretsizdir. Ekibimiz tüm ağır ve büyük eşyaları profesyonelce sökerek taşır. Size ek bir maliyet çıkarmıyoruz.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        İstanbul dışında hizmet veriyor musunuz?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">Ağırlıklı olarak İstanbul genelinde hizmet veriyoruz. Toplu ve kurumsal ofis boşaltma gibi büyük hacimlerde çevre illere de gidebiliyoruz. Detay için bizi arayın.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Tek bir ürün de alıyor musunuz?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">Evet, toplu satış zorunluluğu yok. Tek bir koltuktan tüm ofis içeriğine kadar her hacimde alım yapıyoruz. Fotoğrafını gönderin, değerlendirip size geri dönelim.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="foot-logo">Ofis<span>Al</span></a>
+      <p class="foot-desc">İkinci el ofis ve ev eşyalarınızı değerinde satın alıyoruz. İstanbul geneli aynı gün hizmet, ücretsiz nakliye ve nakit ödeme.</p>
+      <div class="social-row">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="Facebook">👍</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+        <a href="https://wa.me/905001234567" class="social-link" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-h">Hizmetler</div>
+      <ul class="foot-links">
+        <li><a href="#">Ofis Mobilyası Alımı</a></li>
+        <li><a href="#">Ev Eşyası Alımı</a></li>
+        <li><a href="#">Toplu Ofis Boşaltma</a></li>
+        <li><a href="#">Spot Eşya Alımı</a></li>
+        <li><a href="#">Elektronik Alımı</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-h">Hızlı Linkler</div>
+      <ul class="foot-links">
+        <li><a href="#how">Nasıl Çalışır</a></li>
+        <li><a href="#gallery">Ürünler</a></li>
+        <li><a href="#why">Neden Biz</a></li>
+        <li><a href="#faq">SSS</a></li>
+        <li><a href="#">Gizlilik Politikası</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-h">İletişim</div>
+      <div class="foot-contact-item">
+        <span class="ic">📞</span>
+        <a href="tel:+905001234567" style="color:var(--mid);text-decoration:none">+90 500 123 45 67</a>
+      </div>
+      <div class="foot-contact-item">
+        <span class="ic">💬</span>
+        <a href="https://wa.me/905001234567" style="color:var(--mid);text-decoration:none" target="_blank">WhatsApp İletişim</a>
+      </div>
+      <div class="foot-contact-item">
+        <span class="ic">📍</span>
+        <span>Levent, Beşiktaş<br>İstanbul, Türkiye</span>
+      </div>
+      <div class="foot-contact-item">
+        <span class="ic">🕐</span>
+        <span>Hft içi 08:00–20:00<br>Hafta sonu 09:00–18:00</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 OfisAl. Tüm hakları saklıdır.</span>
+    <span>İstanbul geneli ikinci el eşya alımı</span>
+  </div>
+</footer>
+
+<!-- Floating WA -->
+<div class="floating-wa">
+  <a href="https://wa.me/905001234567?text=Merhaba,%20eşya%20satmak%20istiyorum." target="_blank" title="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+  // Preloader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hidden');
+    }, 1800);
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
